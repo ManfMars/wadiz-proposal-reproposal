@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>와디즈 펀딩 컨설팅 | 정환희 PD</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #FF5C00;
+  --orange-light: #FF8040;
+  --orange-pale: #FFF3EC;
+  --black: #111111;
+  --gray-900: #1C1C1C;
+  --gray-700: #3D3D3D;
+  --gray-500: #6B6B6B;
+  --gray-300: #C4C4C4;
+  --gray-100: #F5F5F5;
+  --white: #FFFFFF;
+  --green: #2D9B6F;
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--black); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 5%; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.nav-logo { font-size: 16px; font-weight: 800; color: var(--orange); letter-spacing: -0.03em; }
+.nav-cta {
+  background: var(--orange); color: var(--white);
+  padding: 9px 20px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: #e04e00; transform: translateY(-1px); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; padding: 120px 5% 80px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--black); position: relative; overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,92,0,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+#hero::after {
+  content: '';
+  position: absolute; bottom: -150px; left: -50px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,92,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(255,92,0,0.15); border: 1px solid rgba(255,92,0,0.4);
+  color: var(--orange-light); font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+  letter-spacing: 0.02em; animation: fadeUp 0.7s ease both;
+}
+.hero-title {
+  font-size: clamp(36px, 6vw, 72px); font-weight: 900;
+  color: var(--white); line-height: 1.12; letter-spacing: -0.03em;
+  margin-bottom: 24px; animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title em { font-style: normal; color: var(--orange); }
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.55);
+  max-width: 800px; line-height: 1.7; margin-bottom: 48px;
+  font-weight: 400; animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary {
+  background: var(--orange); color: var(--white);
+  padding: 16px 32px; border-radius: 12px;
+  font-size: 16px; font-weight: 700; text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(255,92,0,0.4);
+}
+.btn-primary:hover { background: #e04e00; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,92,0,0.5); }
+.btn-secondary {
+  background: rgba(255,255,255,0.08); color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 16px 28px; border-radius: 12px;
+  font-size: 16px; font-weight: 600; text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+/* HERO STATS */
+.hero-stats {
+  display: flex; gap: 40px; flex-wrap: wrap;
+  margin-top: 64px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.hero-stat-num {
+  font-size: clamp(28px, 4vw, 44px); font-weight: 900;
+  color: var(--white); letter-spacing: 0; line-height: 1;
+}
+.hero-stat-num span { color: var(--orange); }
+.hero-stat-label { margin-top: 4px; font-size: 13px; color: rgba(255,255,255,0.4); }
+
+/* SECTION */
+section { padding: 100px 5%; }
+.section-eyebrow {
+  font-size: 13px; font-weight: 600; color: var(--orange);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(26px, 4vw, 44px); font-weight: 900;
+  letter-spacing: 0; line-height: 1.2; margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 17px; color: var(--gray-500);
+  line-height: 1.7; max-width: 800px;
+}
+
+/* DATA COMPARE */
+#data { background: var(--gray-100); }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px; margin-top: 56px;
+  background: var(--gray-300);
+  border-radius: 16px; overflow: hidden;
+}
+
+@media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .compare-grid { grid-template-columns: 1fr; } }
+
+.compare-card {
+  background: var(--white); padding: 32px 28px;
+}
+.compare-cat {
+  font-size: 15px; font-weight: 800; margin-bottom: 20px;
+}
+.compare-row {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-bottom: 14px;
+}
+.compare-label { font-size: 11px; color: var(--gray-500); }
+.compare-val {
+  font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+}
+.compare-val.accent { color: var(--orange); }
+.compare-val.dim { color: var(--gray-300); }
+
+.compare-bar-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-tag { font-size: 10px; font-weight: 700; width: 40px; color: var(--gray-500); flex-shrink: 0; }
+.bar-track { flex: 1; height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }
+.bar-fill-orange { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--orange), var(--orange-light)); }
+.bar-fill-gray { height: 100%; border-radius: 3px; background: var(--gray-300); }
+.bar-num { font-size: 10px; font-weight: 700; width: 44px; text-align: right; }
+.compare-ratio {
+  margin-top: 14px; padding: 8px 12px;
+  background: rgba(255,92,0,0.07);
+  border-radius: 8px;
+  font-size: 13px; font-weight: 800; color: var(--orange);
+}
+
+/* PROBLEMS */
+#problems { background: var(--black); color: var(--white); }
+#problems .section-title { color: var(--white); }
+#problems .section-sub { color: rgba(255,255,255,0.5); }
+
+.problems-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; margin-top: 56px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px; overflow: hidden;
+}
+@media (max-width: 768px) { .problems-grid { grid-template-columns: 1fr; } }
+
+.problem-card { background: var(--black); padding: 40px 32px; }
+.problem-icon { font-size: 32px; margin-bottom: 16px; }
+.problem-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; line-height: 1.4; }
+.problem-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; letter-spacing: 0.01em; }
+
+/* SERVICES */
+#services { background: var(--white); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 20px; margin-top: 56px;
+}
+@media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+
+.service-card {
+  border: 1.5px solid var(--gray-100); border-radius: 16px; padding: 36px 32px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.service-card:hover {
+  border-color: var(--orange);
+  box-shadow: 0 8px 32px rgba(255,92,0,0.1);
+  transform: translateY(-3px);
+}
+.service-num {
+  font-size: 52px; font-weight: 900; color: var(--orange);
+  opacity: 0.15; line-height: 1; margin-bottom: 16px;
+}
+.service-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.service-desc { font-size: 14px; color: var(--gray-500); line-height: 1.8; letter-spacing: 0.01em; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.service-tag {
+  background: var(--orange-pale); color: var(--orange);
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 100px;
+}
+
+/* CALCULATOR */
+.calculator {
+  margin-top: 48px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.calc-header {
+  padding: 28px 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.calc-title { font-size: 17px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+.calc-sub { font-size: 13px; color: rgba(255,255,255,0.4); }
+.calc-body { padding: 32px; }
+
+.calc-input-wrap { margin-bottom: 32px; }
+.calc-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); margin-bottom: 10px; display: block; }
+.calc-input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.calc-input {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 22px; font-weight: 800;
+  color: var(--white); font-family: var(--font);
+  width: 180px; outline: none;
+  transition: border-color 0.2s;
+}
+.calc-input:focus { border-color: var(--orange); }
+.calc-unit { font-size: 16px; color: rgba(255,255,255,0.4); font-weight: 600; }
+
+.calc-slider { width: 100%; accent-color: var(--orange); cursor: pointer; }
+.calc-slider-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: rgba(255,255,255,0.25);
+  margin-top: 6px;
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px; align-items: center;
+  margin-bottom: 20px;
+}
+@media (max-width: 640px) {
+  .calc-results { grid-template-columns: 1fr; }
+  .calc-vs { text-align: center; }
+}
+
+.calc-col {
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.calc-col.with { border-color: rgba(255,92,0,0.3); background: rgba(255,92,0,0.05); }
+
+.calc-col-label {
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 14px; letter-spacing: 0.02em;
+}
+
+.calc-row-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 13px; color: rgba(255,255,255,0.5);
+}
+.calc-row-item.total {
+  border-bottom: none; margin-top: 4px; padding-top: 12px;
+  font-weight: 700; color: var(--white);
+}
+.calc-val { font-weight: 700; color: var(--white); font-size: 14px; }
+.calc-val.minus { color: rgba(255,255,255,0.4); }
+.calc-val.big { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+
+.calc-vs {
+  font-size: 13px; font-weight: 800;
+  color: rgba(255,255,255,0.2);
+  padding: 0 4px;
+}
+
+.calc-diff {
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255,92,0,0.12);
+  border: 1px solid rgba(255,92,0,0.3);
+  border-radius: 10px; padding: 16px 20px;
+  flex-wrap: wrap; gap: 8px;
+}
+.calc-diff-label { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.6); }
+.calc-diff-val { font-size: 24px; font-weight: 900; color: var(--orange); letter-spacing: -0.02em; }
+.calc-ad-wrap { margin-bottom: 28px; }
+
+.calc-ad-btns {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.calc-ad-btn {
+  flex: 1; min-width: 120px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 12px 16px;
+  color: rgba(255,255,255,0.5);
+  font-family: var(--font); font-size: 13px; font-weight: 700;
+  cursor: pointer; text-align: center; line-height: 1.5;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.calc-ad-btn span { font-size: 11px; font-weight: 400; display: block; margin-top: 2px; }
+.calc-ad-btn em { font-size: 10px; font-style: normal; display: block; margin-top: 6px; color: rgba(255,255,255,0.3); font-weight: 500; }
+.calc-ad-btn.active em { color: rgba(255,92,0,0.7); }
+.calc-ad-btn:hover { border-color: rgba(255,92,0,0.4); color: rgba(255,255,255,0.8); }
+.calc-ad-btn.active {
+  border-color: var(--orange);
+  background: rgba(255,92,0,0.1);
+  color: var(--white);
+}
+
+.calc-ad-selected {
+  font-size: 12px; color: rgba(255,255,255,0.35);
+}
+.calc-ad-selected strong { color: var(--orange); }
+
+.calc-warning {
+  margin-top: 10px;
+  background: rgba(217, 79, 61, 0.12);
+  border: 1px solid rgba(217, 79, 61, 0.35);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #ff8070;
+  line-height: 1.6;
+}
+
+.calc-note { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 12px; line-height: 1.6; }
+
+/* COST */
+#cost { background: var(--black); color: var(--white); }
+#cost .section-title { color: var(--white); }
+#cost .section-sub { color: rgba(255,255,255,0.5); }
+
+.cost-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-top: 56px;
+}
+@media (max-width: 640px) { .cost-grid { grid-template-columns: 1fr; } }
+
+.cost-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 32px 28px;
+}
+.cost-card-title {
+  font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;
+}
+.cost-main {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 900;
+  color: var(--white); letter-spacing: 0; line-height: 1; margin-bottom: 8px;
+}
+.cost-main span { color: var(--orange); }
+.cost-desc {
+  font-size: 14px; color: rgba(255,255,255,0.45);
+  line-height: 1.65; letter-spacing: 0.02em;
+}
+.cost-total-card {
+  grid-column: 1 / -1;
+  background: rgba(255,92,0,0.1);
+  border: 1.5px solid rgba(255,92,0,0.3);
+  border-radius: 16px; padding: 28px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.cost-total-label { font-size: 16px; font-weight: 700; color: var(--white); }
+.cost-total-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+.cost-total-val {
+  font-size: 48px; font-weight: 900;
+  color: var(--orange); letter-spacing: -0.03em; line-height: 1;
+}
+
+/* PD */
+#pd { background: var(--white); }
+.pd-wrap {
+  display: grid; grid-template-columns: 1fr 1.6fr;
+  gap: 60px; align-items: start; margin-top: 56px;
+}
+@media (max-width: 768px) { .pd-wrap { grid-template-columns: 1fr; gap: 40px; } }
+
+.pd-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  overflow: hidden; margin-bottom: 20px;
+}
+.pd-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.pd-name { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+.pd-role { font-size: 14px; color: var(--gray-500); margin-bottom: 20px; line-height: 1.6; }
+.pd-role strong {
+  display: inline-block; background: var(--orange-pale); color: var(--orange);
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+  margin-right: 6px; margin-bottom: 4px;
+}
+.pd-stats-row {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  margin-bottom: 28px; padding-bottom: 28px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.pd-stat-num {
+  font-size: 30px; font-weight: 900; color: var(--orange);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.pd-stat-label { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+.pd-desc { font-size: 15px; color: var(--gray-500); line-height: 1.85; letter-spacing: 0.01em; }
+
+.ref-section-label {
+  font-size: 12px; font-weight: 700; color: var(--gray-500);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px;
+}
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .ref-grid { grid-template-columns: 1fr; } }
+
+.ref-card {
+  border: 1.5px solid var(--gray-100); border-radius: 12px; padding: 20px;
+  text-decoration: none; color: var(--black);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; display: block;
+}
+.ref-card:hover {
+  border-color: var(--orange);
+  box-shadow: 0 6px 24px rgba(255,92,0,0.1);
+  transform: translateY(-2px);
+}
+.ref-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 100px; margin-bottom: 10px; letter-spacing: 0.04em;
+}
+.ref-tag.beauty { background: rgba(255,107,157,0.12); color: #FF6B9D; }
+.ref-tag.outdoor { background: rgba(67,230,181,0.12); color: #2db891; }
+.ref-tag.tech { background: rgba(91,140,255,0.12); color: #5B8CFF; }
+.ref-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+.ref-highlight { font-size: 13px; font-weight: 800; color: var(--orange); margin-bottom: 4px; }
+.ref-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+.ref-arrow { display: block; margin-top: 10px; font-size: 11px; font-weight: 600; color: var(--orange); opacity: 0.7; }
+
+/* FAQ */
+#faq { background: var(--gray-100); }
+.faq-list { margin-top: 48px; max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  border: 1.5px solid rgba(0,0,0,0.07); border-radius: 12px;
+  overflow: hidden; transition: border-color 0.2s; background: var(--white);
+}
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 22px 24px; background: none; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 15px; font-weight: 700;
+  color: var(--black); text-align: left; transition: background 0.2s;
+}
+.faq-q:hover { background: var(--gray-100); }
+.faq-icon {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gray-100); display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 400; color: var(--gray-500);
+  transition: background 0.2s, transform 0.3s, color 0.2s;
+}
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; }
+.faq-a.open { max-height: 300px; padding: 0 24px 22px; }
+.faq-a p { font-size: 15px; color: var(--gray-500); line-height: 1.8; letter-spacing: 0.01em; }
+.faq-a strong { color: var(--black); font-weight: 700; }
+.faq-q.active .faq-icon { background: var(--orange); color: var(--white); transform: rotate(45deg); }
+
+/* CTA */
+#cta {
+  background: var(--orange); text-align: center;
+  padding: 100px 5%; position: relative; overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute; top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.cta-title {
+  font-size: clamp(28px, 5vw, 52px); font-weight: 900;
+  color: var(--white); letter-spacing: -0.03em;
+  line-height: 1.15; margin-bottom: 16px; position: relative;
+}
+.cta-sub {
+  font-size: 17px; color: rgba(255,255,255,0.75);
+  margin-bottom: 48px; line-height: 1.65; position: relative;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); color: var(--orange);
+  padding: 18px 40px; border-radius: 14px;
+  font-size: 17px; font-weight: 800; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2); position: relative;
+}
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.25); }
+.cta-note { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.6); position: relative; }
+
+/* FOOTER */
+footer {
+  background: #1C1C1C; color: rgba(255,255,255,0.4);
+  padding: 40px 5%; font-size: 13px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+footer strong { color: rgba(255,255,255,0.7); }
+footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@media (max-width: 768px) {
+  section { padding: 72px 5%; }
+  .hero-stats { gap: 24px; }
+  .pd-wrap { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { text-align: center; }
+  .ref-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">와디즈 PD · 정환희 — 컨설팅</div>
+  <a href="http://pf.kakao.com/_ybqsX" target="_blank" class="nav-cta">💬 컨설팅 문의하기</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">이미 와디즈를 경험하신 분들을 위한</div>
+  <h1 class="hero-title">
+    지금보다<br>
+    <em>더 잘 될 수</em> 있습니다
+  </h1>
+  <p class="hero-sub">
+    PD 컨설팅이 있는 프로젝트는 없는 프로젝트보다 평균 <strong style="color:rgba(255,255,255,0.85)">6배 높은 매출</strong>을 기록합니다.<br>
+    광고 전략부터 리워드 설계까지 함께 최적화되기 때문입니다. 같은 제품이라도 전략이 다르면 결과가 달라집니다.
+  </p>
+  <div class="hero-actions">
+    <a href="https://docs.google.com/forms/d/1KnvSsf6o5CbMVyw256otdnl5dabPXTs82VCSlRzdNIY/edit" target="_blank" class="btn-primary">📋 1분 무료 진단 신청하기</a>
+    <a href="http://pf.kakao.com/_ybqsX" target="_blank" class="btn-secondary">💬 카카오톡으로 문의하기</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num"><span>2,162</span>만원</div>
+      <div class="hero-stat-label">PD 컨설팅 있을 때 평균 펀딩액</div>
+    </div>
+    <div>
+      <div class="hero-stat-num"><span>356</span>만원</div>
+      <div class="hero-stat-label">PD 컨설팅 없을 때 평균 펀딩액</div>
+    </div>
+    <div>
+      <div class="hero-stat-num"><span>6</span>배</div>
+      <div class="hero-stat-label">컨설팅 유무 매출 차이</div>
+    </div>
+    <div>
+      <div class="hero-stat-num"><span>207</span>억+</div>
+      <div class="hero-stat-label">2026년 컨설팅 프로젝트 총 펀딩액</div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+  <div class="section-eyebrow reveal">2026년 실제 데이터</div>
+  <h2 class="section-title reveal reveal-delay-1">카테고리별<br>컨설팅 유무 매출 비교</h2>
+  <p class="section-sub reveal reveal-delay-2">같은 플랫폼, 같은 카테고리에서도 PD 컨설팅 유무에 따라 매출 격차가 발생합니다. 모든 수치는 2026년 실제 프로젝트 데이터입니다.</p>
+
+  <div class="compare-grid reveal reveal-delay-3">
+    <div class="compare-card">
+      <div class="compare-cat">⚡ 테크·가전</div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 있음 · 266건</div>
+        <div class="compare-val accent">3,018만원</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 없음 · 199건</div>
+        <div class="compare-val dim">552만원</div>
+      </div>
+      <div class="compare-bar-wrap">
+        <div class="bar-row">
+          <div class="bar-tag">컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-orange" style="width:100%"></div></div>
+          <div class="bar-num" style="color:var(--orange)">3,018만</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-tag">미컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-gray" style="width:18%"></div></div>
+          <div class="bar-num">552만</div>
+        </div>
+      </div>
+      <div class="compare-ratio">→ <strong>5.5배</strong> 차이</div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-cat">✨ 뷰티·코스메틱</div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 있음 · 155건</div>
+        <div class="compare-val accent">1,966만원</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 없음 · 179건</div>
+        <div class="compare-val dim">546만원</div>
+      </div>
+      <div class="compare-bar-wrap">
+        <div class="bar-row">
+          <div class="bar-tag">컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-orange" style="width:100%"></div></div>
+          <div class="bar-num" style="color:var(--orange)">1,966만</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-tag">미컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-gray" style="width:28%"></div></div>
+          <div class="bar-num">546만</div>
+        </div>
+      </div>
+      <div class="compare-ratio">→ <strong>3.6배</strong> 차이</div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-cat">👗 패션</div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 있음 · 141건</div>
+        <div class="compare-val accent">1,630만원</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 없음 · 402건</div>
+        <div class="compare-val dim">219만원</div>
+      </div>
+      <div class="compare-bar-wrap">
+        <div class="bar-row">
+          <div class="bar-tag">컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-orange" style="width:100%"></div></div>
+          <div class="bar-num" style="color:var(--orange)">1,630만</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-tag">미컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-gray" style="width:13%"></div></div>
+          <div class="bar-num">219만</div>
+        </div>
+      </div>
+      <div class="compare-ratio">→ <strong>7.4배</strong> 차이</div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-cat">🍱 푸드·식품</div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 있음 · 123건</div>
+        <div class="compare-val accent">1,157만원</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">PD 컨설팅 없음 · 243건</div>
+        <div class="compare-val dim">250만원</div>
+      </div>
+      <div class="compare-bar-wrap">
+        <div class="bar-row">
+          <div class="bar-tag">컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-orange" style="width:100%"></div></div>
+          <div class="bar-num" style="color:var(--orange)">1,157만</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-tag">미컨설팅</div>
+          <div class="bar-track"><div class="bar-fill-gray" style="width:22%"></div></div>
+          <div class="bar-num">250만</div>
+        </div>
+      </div>
+      <div class="compare-ratio">→ <strong>4.6배</strong> 차이</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems">
+  <div class="section-eyebrow reveal" style="color:var(--orange-light)">이런 경험 있으신가요?</div>
+  <h2 class="section-title reveal reveal-delay-1">혼자 진행할 때<br>자주 겪는 문제들</h2>
+  <p class="section-sub reveal reveal-delay-2">와디즈를 경험해보셨다면 한 번쯤 겪었을 상황들입니다.</p>
+
+  <div class="problems-grid reveal reveal-delay-3">
+    <div class="problem-card">
+      <div class="problem-icon">📉</div>
+      <div class="problem-title">알림신청은 많은데 본 펀딩 전환이 안 됩니다</div>
+      <div class="problem-desc">알림신청자를 모았지만 막상 오픈하면 전환율이 낮은 경우. 리워드 구성과 가격 설계가 핵심입니다.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <div class="problem-title">광고비는 나가는데 ROAS가 기대 이하입니다</div>
+      <div class="problem-desc">광고 타이밍, 소재 품질, 타겟 설정이 맞지 않으면 광고비가 새나갑니다. 구조 진단이 필요합니다.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔄</div>
+      <div class="problem-title">재오픈해도 첫 번째와 비슷하거나 더 낮습니다</div>
+      <div class="problem-desc">재오픈은 팬덤이 쌓이며 우상향해야 정상입니다. 전략 없는 재오픈은 효과가 없습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow reveal">컨설팅 서비스</div>
+  <h2 class="section-title reveal reveal-delay-1">4단계로 매출을<br>끌어올립니다</h2>
+  <p class="section-sub reveal reveal-delay-2">프로젝트 현황을 진단하고 실질적인 개선 방향을 함께 설계합니다.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-title">프로젝트 성과 진단</div>
+      <div class="service-desc">현재 ROAS, 전환율, 알림신청 대비 펀딩 전환율을 분석해 문제 구간을 특정합니다. 카테고리 평균 대비 어디가 낮은지 파악합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">ROAS 분석</span>
+        <span class="service-tag">전환율 진단</span>
+        <span class="service-tag">경쟁 벤치마크</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-title">리워드 & 가격 구조 재설계</div>
+      <div class="service-desc">얼리버드 구성, 리워드 단계, 목표금액 설정이 펀딩 모멘텀에 직접 영향을 줍니다. 실제 성공 사례 기반으로 재설계합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">얼리버드 전략</span>
+        <span class="service-tag">리워드 설계</span>
+        <span class="service-tag">목표금액 설정</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-title">광고 구조 최적화</div>
+      <div class="service-desc">와디즈 광고 집행 타이밍, 예산 배분, 오픈예정 vs 본펀딩 전략을 재설계합니다. 후불 광고 구조 활용법도 안내합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">광고 타이밍</span>
+        <span class="service-tag">예산 배분</span>
+        <span class="service-tag">후불 광고</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-num">04</div>
+      <div class="service-title">재오픈 & 팬덤 전략</div>
+      <div class="service-desc">1회 펀딩으로 끝내지 않고 재오픈마다 매출이 우상향하는 구조를 만듭니다. 알림신청자 관리와 팬덤 누적 방법을 설계합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">재오픈 전략</span>
+        <span class="service-tag">팬덤 누적</span>
+        <span class="service-tag">장기 설계</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section id="cost">
+  <div class="section-eyebrow reveal" style="color:var(--orange-light)">수수료 구조</div>
+  <h2 class="section-title reveal reveal-delay-1">3% 더 내고<br>훨씬 더 버는 구조입니다</h2>
+  <p class="section-sub reveal reveal-delay-2">컨설팅 수수료가 추가되는 게 아닙니다. 매출이 늘어나는 구조입니다. 아래에서 직접 확인해보세요.</p>
+
+  <!-- 실수령액 계산기 -->
+  <div class="calculator reveal reveal-delay-3">
+    <div class="calc-header">
+      <div class="calc-title">📊 마진 비교 계산기</div>
+      <div class="calc-sub">예상 펀딩액과 광고 예산을 선택하면 컨설팅 유무 순수익 차이를 바로 확인할 수 있습니다</div>
+    </div>
+    <div class="calc-body">
+
+      <div class="calc-ad-wrap">
+        <label class="calc-label">① 광고 예산 구간을 먼저 선택하세요</label>
+        <div class="calc-ad-btns">
+          <button class="calc-ad-btn active" onclick="selectAd(this, 125, 759)">
+            소규모<br>
+            <span>50~200만원</span>
+            <em>평균 매출 759만원</em>
+          </button>
+          <button class="calc-ad-btn" onclick="selectAd(this, 350, 1835)">
+            중규모<br>
+            <span>200~500만원</span>
+            <em>평균 매출 1,835만원</em>
+          </button>
+          <button class="calc-ad-btn" onclick="selectAd(this, 2500, 5158)">
+            대규모<br>
+            <span>2,000~3,000만원대</span>
+            <em>평균 매출 5,158만원</em>
+          </button>
+        </div>
+        <div class="calc-ad-selected">선택된 광고비: <strong id="adCostLabel">125만원 (소규모 평균)</strong></div>
+      </div>
+
+      <div class="calc-input-wrap">
+        <label class="calc-label">② 목표 펀딩액 조정 (만원) <span style="font-size:11px; font-weight:400; color:rgba(255,255,255,0.3)">— 광고 구간 선택 시 평균값으로 자동 설정됩니다</span><br><span style="font-size:11px; font-weight:400; color:rgba(255,255,255,0.25); line-height:1.8;">해당 수치는 평균값을 기준으로 제시되는 것으로 실제 매출과 다를 수 있습니다.</span></label>
+        <div class="calc-input-row">
+          <input type="number" id="fundingInput" class="calc-input" value="759" min="100" max="100000" oninput="calcROI()">
+          <span class="calc-unit">만원</span>
+        </div>
+        <div class="calc-slider-wrap">
+          <input type="range" id="fundingSlider" min="100" max="10000" step="100" value="759" oninput="syncSlider(this.value)" class="calc-slider">
+          <div class="calc-slider-labels">
+            <span>100만</span><span>3,000만</span><span>5,000만</span><span>1억+</span>
+          </div>
+        </div>
+        <div id="calc-warning" class="calc-warning" style="display:none;">
+          ⚠️ 선택한 광고 예산으로 이 목표 달성은 어렵습니다. 광고비와 목표 매출의 균형이 중요합니다.
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-col without">
+          <div class="calc-col-label">컨설팅 없이 혼자 진행</div>
+          <div class="calc-row-item">
+            <span>펀딩액</span>
+            <span id="r_fund_without" class="calc-val">500만원</span>
+          </div>
+          <div class="calc-row-item">
+            <span>수수료 (15%)</span>
+            <span id="r_fee_without" class="calc-val minus">-75만원</span>
+          </div>
+          <div class="calc-row-item">
+            <span>광고비</span>
+            <span id="r_ad_without" class="calc-val minus">-125만원</span>
+          </div>
+          <div class="calc-row-item total">
+            <span>순수익</span>
+            <span id="r_net_without" class="calc-val big">300만원</span>
+          </div>
+        </div>
+
+        <div class="calc-vs">VS</div>
+
+        <div class="calc-col with">
+          <div class="calc-col-label" style="color:var(--orange)">PD 컨설팅 포함</div>
+          <div class="calc-row-item">
+            <span>펀딩액 <small id="r_fund_with_label" style="color:rgba(255,92,0,0.6); font-size:10px;">×1.9배 기준</small></span>
+            <span id="r_fund_with" class="calc-val" style="color:var(--orange)">1,442만원</span>
+          </div>
+          <div class="calc-row-item">
+            <span>수수료 (18%)</span>
+            <span id="r_fee_with" class="calc-val minus">-540만원</span>
+          </div>
+          <div class="calc-row-item">
+            <span>광고비</span>
+            <span id="r_ad_with" class="calc-val minus">-125만원</span>
+          </div>
+          <div class="calc-row-item total">
+            <span>순수익</span>
+            <span id="r_net_with" class="calc-val big" style="color:var(--orange)">2,335만원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-diff">
+        <span class="calc-diff-label">컨설팅 포함 시 순수익 추가 이익</span>
+        <span id="r_diff" class="calc-diff-val">+2,035만원</span>
+      </div>
+      <p class="calc-note">※ 광고 구간별 배수는 동일 구간 내 PD 컨설팅 유무 실제 데이터 기반입니다 (소규모 1.9배 / 중규모 1.7배 / 대규모 2.2배). 전체 평균 6배 차이는 PD 컨설팅 프로젝트가 광고 전략까지 함께 최적화되어 더 큰 규모로 운영되기 때문입니다. 개별 성과는 제품·마케팅에 따라 달라질 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="cost-grid reveal" style="margin-top: 24px;">
+    <div class="cost-card">
+      <div class="cost-card-title">와디즈 플랫폼 수수료</div>
+      <div class="cost-main"><span>15%</span></div>
+      <div class="cost-desc">PG수수료 포함. 와디즈 공식 기준. 펀딩 성공금액 기준으로 산정됩니다.</div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-card-title">PD 컨설팅 수수료</div>
+      <div class="cost-main"><span>3%</span> <span style="font-size:18px; color:rgba(255,255,255,0.4)">± α</span></div>
+      <div class="cost-desc">와디즈 공식 컨설팅 수수료 범위(0~10%) 내 책정. <strong style="color:rgba(255,255,255,0.7)">제품의 가격과 기대 매출에 따라 수수료 협의 가능합니다.</strong></div>
+    </div>
+    <div class="cost-total-card">
+      <div>
+        <div class="cost-total-label">합계 — 와디즈 공식 범위 내</div>
+        <div class="cost-total-sub">성과 발생 이후에만 청구 · 사전 비용 없음 · 실패 시 수수료 미발생</div>
+      </div>
+      <div class="cost-total-val">18% <span style="font-size:20px; color:rgba(255,92,0,0.6)">± α</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PD -->
+<section id="pd">
+  <div class="section-eyebrow reveal">담당 PD 소개</div>
+  <h2 class="section-title reveal reveal-delay-1">와디즈 5년차 PD가<br>직접 담당합니다</h2>
+  <div class="pd-wrap">
+    <div class="reveal">
+      <div class="pd-avatar"><img src="data:image/jpeg;base64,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" alt="정환희 PD"></div>
+      <div class="pd-name">정환희</div>
+      <div class="pd-role"><strong>와디즈 PD</strong><strong>5년차</strong></div>
+      <div class="pd-stats-row">
+        <div>
+          <div class="pd-stat-num">500<span style="font-size:18px;color:var(--gray-300)">+</span></div>
+          <div class="pd-stat-label">누적 프로젝트</div>
+        </div>
+        <div>
+          <div class="pd-stat-num">100억<span style="font-size:18px;color:var(--gray-300)">+</span></div>
+          <div class="pd-stat-label">누적 매출</div>
+        </div>
+      </div>
+      <p class="pd-desc">와디즈 내부 PD(Project Director)로서 소형 스타트업부터 대형 브랜드까지 다양한 규모의 프로젝트를 직접 기획·운영해왔습니다. 에이전시가 아닌 와디즈 내부 인력이기 때문에 플랫폼 정책, 알고리즘, 광고 구조를 가장 빠르게 파악하고 적용합니다.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="ref-section-label">대표 레퍼런스</div>
+      <div class="ref-grid">
+        <a href="https://www.wadiz.kr/web/campaign/detail/290656" target="_blank" class="ref-card">
+          <span class="ref-tag beauty">뷰티</span>
+          <div class="ref-title">써마쎄라</div>
+          <div class="ref-highlight">단기 매출 30억+</div>
+          <div class="ref-desc">소형 뷰티 기업 단기간 30억 달성</div>
+          <span class="ref-arrow">와디즈에서 보기 →</span>
+        </a>
+        <a href="https://www.wadiz.kr/web/campaign/detail/359839" target="_blank" class="ref-card">
+          <span class="ref-tag outdoor">아웃도어</span>
+          <div class="ref-title">헬리녹스</div>
+          <div class="ref-highlight">대형 브랜드 운영</div>
+          <div class="ref-desc">글로벌 아웃도어 브랜드 전담</div>
+          <span class="ref-arrow">와디즈에서 보기 →</span>
+        </a>
+        <a href="https://www.wadiz.kr/web/campaign/detail/400624" target="_blank" class="ref-card">
+          <span class="ref-tag tech">테크·가전</span>
+          <div class="ref-title">해외 빔프로젝터</div>
+          <div class="ref-highlight">누적 5억+</div>
+          <div class="ref-desc">해외 수입 유통사 협업</div>
+          <span class="ref-arrow">와디즈에서 보기 →</span>
+        </a>
+        <a href="https://www.wadiz.kr/web/campaign/detail/391378" target="_blank" class="ref-card">
+          <span class="ref-tag tech">테크·가전</span>
+          <div class="ref-title">소형 디바이스</div>
+          <div class="ref-highlight">틈새 카테고리 공략</div>
+          <div class="ref-desc">소형 디바이스 고ROAS 달성</div>
+          <span class="ref-arrow">와디즈에서 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-eyebrow reveal">자주 묻는 질문</div>
+  <h2 class="section-title reveal reveal-delay-1">궁금한 점이 있으신가요?</h2>
+  <div class="faq-list reveal reveal-delay-2">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>이미 한 번 진행해봤는데 성과가 별로였어요. 컨설팅이 효과 있을까요?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>가장 많이 오시는 케이스입니다. 첫 번째 펀딩 데이터를 분석하면 어디서 이탈이 발생했는지 파악할 수 있습니다. <strong>리워드 구성, 광고 타이밍, 페이지 전환율 중 하나만 개선해도 재오픈 성과는 크게 달라집니다.</strong></p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>컨설팅 수수료가 추가로 부과되는 것이 부담이 됩니다.</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>충분히 이해합니다. 다만 컨설팅은 <strong>결과에 대한 보장보다는 과정에 대한 매니징</strong>의 역할로 봐주시면 됩니다. 5년차 커머스 MD가 귀사의 프로젝트에 러닝메이트가 되는 것입니다.<br><br>실제 데이터 기준으로 PD 컨설팅이 있을 때 평균 펀딩액이 <strong>더 높게 나타납니다.</strong> 수수료보다 매출 증가분이 크고, 성과가 없으면 수수료도 없습니다.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>컨설팅은 어떤 방식으로 진행되나요?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>카카오톡으로 현재 프로젝트 현황을 공유해주시면 1차 진단 후 미팅을 진행합니다. <strong>기획·광고·리워드 구조를 함께 검토하고, 재오픈 일정과 전략을 설계합니다.</strong> 에이전시가 아닌 와디즈 내부 PD가 직접 담당합니다.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>펀딩에 실패하면 어떻게 되나요?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p><strong>펀딩 성과가 없을 경우 수수료는 발생하지 않습니다.</strong> 단, 광고를 후불로 진행한 경우 실제 집행된 광고비만 정산하시면 됩니다. <strong>리스크를 최소화하기 위해 오픈 전 알림신청 성과를 함께 검토한 후 광고 집행 여부와 규모를 결정</strong>합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title">지금 프로젝트를<br>무료로 진단받아보세요</h2>
+  <p class="cta-sub">
+    현재 성과가 어떻든 개선 방향은 반드시 있습니다.<br>
+    15분 상담으로 먼저 확인해드립니다.
+  </p>
+  <a href="http://pf.kakao.com/_ybqsX" target="_blank" class="cta-btn">
+    💬 카카오톡으로 컨설팅 문의하기
+  </a>
+  <br><br>
+  <a href="https://docs.google.com/forms/d/1KnvSsf6o5CbMVyw256otdnl5dabPXTs82VCSlRzdNIY/edit" target="_blank" class="cta-btn" style="background:rgba(255,255,255,0.15); color:var(--white); box-shadow:none; margin-top:12px;">
+    📋 1분 무료 진단 신청하기
+  </a>
+  <p class="cta-note">빠르게 답변드립니다 · 상담은 무료입니다</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <strong>와디즈 PD · 정환희</strong><br>
+    Email : <a href="mailto:hwanhui.jeong@wadiz.kr">hwanhui.jeong@wadiz.kr</a> &nbsp;·&nbsp;
+    전화번호 : <a href="tel:01087178884">010-8717-8884</a><br>
+    <span style="font-size:12px;">본 페이지의 수치는 실제 데이터 기반 익명화 평균값이며, 개별 성과를 보장하지 않습니다.</span>
+  </div>
+  <div>© 2026</div>
+</footer>
+
+<script>
+let adCost = 125;
+let adAvg = 759;
+let adMultiplier = 1.9;
+// 구간별 경고 임계값 (이 이상이면 경고)
+const adWarningLimit = { 125: 1500, 350: 4000, 2500: 99999 };
+
+function selectAd(btn, cost, avg) {
+  document.querySelectorAll('.calc-ad-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  adCost = cost;
+  adAvg = avg;
+  const labels = {125: '125만원 (소규모 평균)', 350: '350만원 (중규모 평균)', 2500: '2,500만원 (대규모 평균)'};
+  const multipliers = {125: 1.9, 350: 1.7, 2500: 2.2};
+  adMultiplier = multipliers[cost];
+  document.getElementById('adCostLabel').textContent = labels[cost];
+  document.getElementById('fundingInput').value = avg;
+  document.getElementById('fundingSlider').value = Math.min(avg, 10000);
+  calcROI();
+}
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('ko-KR') + '만원';
+}
+
+function calcROI() {
+  const fund = parseFloat(document.getElementById('fundingInput').value) || 500;
+  document.getElementById('fundingSlider').value = Math.min(fund, 10000);
+
+  // 경고 표시
+  const warning = document.getElementById('calc-warning');
+  const limit = adWarningLimit[adCost];
+  if (fund > limit) {
+    warning.style.display = 'block';
+  } else {
+    warning.style.display = 'none';
+  }
+
+  const feeWithout = fund * 0.15;
+  const netWithout = fund - feeWithout - adCost;
+
+  const fundWith = fund * adMultiplier;
+  const feeWith = fundWith * 0.18;
+  const netWith = fundWith - feeWith - adCost;
+  const diff = netWith - netWithout;
+
+  const multLabel = {125: '×1.9배', 350: '×1.7배', 2500: '×2.2배'};
+
+  document.getElementById('r_fund_without').textContent = fmt(fund);
+  document.getElementById('r_fee_without').textContent = '-' + fmt(feeWithout);
+  document.getElementById('r_ad_without').textContent = '-' + fmt(adCost);
+  document.getElementById('r_net_without').textContent = fmt(netWithout);
+
+  document.getElementById('r_fund_with').textContent = fmt(fundWith);
+  document.getElementById('r_fund_with_label').textContent = multLabel[adCost] + ' 기준';
+  document.getElementById('r_fee_with').textContent = '-' + fmt(feeWith);
+  document.getElementById('r_ad_with').textContent = '-' + fmt(adCost);
+  document.getElementById('r_net_with').textContent = fmt(netWith);
+
+  document.getElementById('r_diff').textContent = '+' + fmt(diff);
+}
+
+function syncSlider(val) {
+  document.getElementById('fundingInput').value = val;
+  calcROI();
+}
+
+document.getElementById('fundingInput').value = 759;
+calcROI();
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('active'));
+  if (!isOpen) { answer.classList.add('open'); btn.classList.add('active'); }
+}
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
